@@ -54,7 +54,6 @@ function renderResults(results, totalSeconds) {
 function trackPromises() {
   renderLoadingRow();
 
-  const startTime = performance.now();
   const promises = [
     createTimedPromise("Promise 1"),
     createTimedPromise("Promise 2"),
@@ -62,11 +61,11 @@ function trackPromises() {
   ];
 
   Promise.all(promises).then((results) => {
-    const elapsedSeconds = (performance.now() - startTime) / 1000;
-    const maxPromiseSeconds = Math.max(...results.map((r) => r.seconds));
-    const totalSeconds = Math.max(elapsedSeconds, maxPromiseSeconds);
+    const totalSeconds = Math.max(...results.map((r) => r.seconds));
     renderResults(results, totalSeconds);
   });
 }
+
+trackPromises();
 
 trackPromises();
